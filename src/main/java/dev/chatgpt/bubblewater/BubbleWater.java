@@ -10,7 +10,7 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.phys.Vec3;
 
 public final class BubbleWater implements ModInitializer {
-    private static final double UPWARD_SPEED = 0.25;
+    private static final double UPWARD_SPEED = 0.75;
 
     @Override
     public void onInitialize() {
@@ -20,11 +20,13 @@ public final class BubbleWater implements ModInitializer {
                     if (!player.isInWater()) continue;
 
                     Vec3 velocity = player.getDeltaMovement();
+
                     player.setDeltaMovement(
                         velocity.x,
                         Math.max(velocity.y, UPWARD_SPEED),
                         velocity.z
                     );
+
                     player.hurtMarked = true;
 
                     if (level.getGameTime() % 3 == 0) {
@@ -33,8 +35,14 @@ public final class BubbleWater implements ModInitializer {
                         if (level.getFluidState(pos).is(FluidTags.WATER)) {
                             level.sendParticles(
                                 ParticleTypes.BUBBLE,
-                                player.getX(), player.getY(), player.getZ(),
-                                15, 0.4, 0.5, 0.4, 0.03
+                                player.getX(),
+                                player.getY(),
+                                player.getZ(),
+                                15,
+                                0.4,
+                                0.5,
+                                0.4,
+                                0.03
                             );
                         }
                     }
