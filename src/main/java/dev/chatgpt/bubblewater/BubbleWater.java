@@ -1,0 +1,43 @@
+package dev.chatgpt.bubblewater;
+
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.phys.Vec3;
+
+public final class BubbleWater implements ModInitializer {
+    private static final double UPWARD_SPEED = 0.12;
+
+    @Override
+    public void onInitialize() {
+        ServerTickEvents.END_WORLD_TICK.register(world -> {
+            for (ServerPlayer player : world.players()) {
+                if (!player.isInWater()) continue;
+
+                Vec3 velocity = player.getDeltaMovement();
+                player.setDeltaMovement(
+                    velocity.x,
+                    Math.max(velocity.y, UPWARD_SPEED),
+                    velocity.z
+                );
+                player.hurtMarked = true;
+
+                if (world.getGameTime() % 3 == 0) {
+                    BlockPos pos = player.blockPosition();
+                    if (world.getFluidState(pos).is(FluidTags.WATER)) {
+                        world.sendParticles(
+                            ParticleTypes.BUBBLE,
+                            player.getX(), player.getY(), player.getZ(),
+                            10, 0.4, 0.5, 0.4, 0.02
+                        );
+                    }
+                }
+            }
+        });
+    }
+}
