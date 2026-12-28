@@ -15,7 +15,7 @@ public final class BubbleWater implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        ServerTickEvents.END_WORLD_TICK.register(world -> {
+        ServerTickEvents.END_SERVER_TICK.register(world -> {
             for (ServerPlayer player : world.players()) {
                 if (!player.isInWater()) continue;
 
