@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "bubblewater",
+  "version": "1.0.0",
+  "name": "Bubble Water",
+  "description": "Adds rising bubbles and upward movement to ordinary water.",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.chatgpt.bubblewater.BubbleWater"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "fabric-api": "*",
+    "minecraft": "26.2",
+    "java": ">=25"
+  }
+}
