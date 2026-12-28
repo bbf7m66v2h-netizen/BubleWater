@@ -7,7 +7,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 
 public final class BubbleWater implements ModInitializer {
@@ -15,26 +14,29 @@ public final class BubbleWater implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        ServerTickEvents.END_SERVER_TICK.register(world -> {
-            for (ServerPlayer player : world.players()) {
-                if (!player.isInWater()) continue;
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (ServerLevel level : server.getAllLevels()) {
+                for (ServerPlayer player : level.players()) {
+                    if (!player.isInWater()) continue;
 
-                Vec3 velocity = player.getDeltaMovement();
-                player.setDeltaMovement(
-                    velocity.x,
-                    Math.max(velocity.y, UPWARD_SPEED),
-                    velocity.z
-                );
-                player.hurtMarked = true;
+                    Vec3 velocity = player.getDeltaMovement();
+                    player.setDeltaMovement(
+                        velocity.x,
+                        Math.max(velocity.y, UPWARD_SPEED),
+                        velocity.z
+                    );
+                    player.hurtMarked = true;
 
-                if (world.getGameTime() % 3 == 0) {
-                    BlockPos pos = player.blockPosition();
-                    if (world.getFluidState(pos).is(FluidTags.WATER)) {
-                        world.sendParticles(
-                            ParticleTypes.BUBBLE,
-                            player.getX(), player.getY(), player.getZ(),
-                            10, 0.4, 0.5, 0.4, 0.02
-                        );
+                    if (level.getGameTime() % 3 == 0) {
+                        BlockPos pos = player.blockPosition();
+
+                        if (level.getFluidState(pos).is(FluidTags.WATER)) {
+                            level.sendParticles(
+                                ParticleTypes.BUBBLE,
+                                player.getX(), player.getY(), player.getZ(),
+                                10, 0.4, 0.5, 0.4, 0.02
+                            );
+                        }
                     }
                 }
             }
