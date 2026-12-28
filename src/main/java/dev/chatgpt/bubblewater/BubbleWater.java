@@ -10,7 +10,7 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.phys.Vec3;
 
 public final class BubbleWater implements ModInitializer {
-    private static final double UPWARD_SPEED = 0.12;
+    private static final double UPWARD_SPEED = 0.25;
 
     @Override
     public void onInitialize() {
@@ -34,7 +34,7 @@ public final class BubbleWater implements ModInitializer {
                             level.sendParticles(
                                 ParticleTypes.BUBBLE,
                                 player.getX(), player.getY(), player.getZ(),
-                                10, 0.4, 0.5, 0.4, 0.02
+                                15, 0.4, 0.5, 0.4, 0.03
                             );
                         }
                     }
